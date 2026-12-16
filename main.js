@@ -9,7 +9,7 @@ const md = require('markdown-it-hyperz')({
     xhtmlOut: false, // Use '/' to close single tags (<br />).
     breaks: true, // Convert '\n' in paragraphs into <br>
     linkify: false // Autoconvert URL-like text to links
-}).use(require('markdown-it-highlightjs'), { code: true });
+}).enable(['table']).use(require('markdown-it-highlightjs'), { code: true });
 md.use(require('markdown-it-container'), 'info', {
     render: function (tokens, idx) {
         if(tokens[idx].nesting === 1) {return `<div class="convertinfo">\n`;} else {return '</div>\n';}
